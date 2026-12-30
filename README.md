@@ -1,4 +1,6 @@
-# AI Command UI
+# Hermes UI
+
+**Hermes** carries messages between you and your AI agents.
 
 A small, plain HTML/CSS/JS interface for working with AI agents: add agents, then chat in each agent's room.
 No build step, no dependencies. **No AI is included** — you connect your own.

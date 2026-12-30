@@ -1,5 +1,5 @@
 (() => {
-  const KEY = "ai-command-ui.v1";
+  const KEY = "hermes-ui.v1";
   const $ = (s) => document.querySelector(s);
   let state = { agents: [], current: "" };
   try { state = JSON.parse(localStorage.getItem(KEY)) || state; } catch { /* start empty */ }
