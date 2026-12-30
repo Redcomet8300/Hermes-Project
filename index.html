@@ -9,26 +9,66 @@
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><span class="logo">✦</span><div><b>Hermes UI</b><small>Agents and chat</small></div></div>
-    <div id="agents" role="list"></div>
-    <form id="add" class="panel">
-      <h2>Add agent</h2>
-      <label>Name<input name="name" required maxlength="40" placeholder="Planner"></label>
-      <label>Model<input name="model" maxlength="60" placeholder="your model id"></label>
-      <label>Instructions<textarea name="prompt" maxlength="2000" placeholder="What should this agent do?"></textarea></label>
-      <button class="b primary">Add agent</button>
-    </form>
+    <div class="brand"><span class="logo">✦</span><div><b>Hermes UI</b><small>Agents and rooms</small></div></div>
+    <button type="button" class="b primary" id="new-room">＋ New room</button>
+    <h2>Rooms</h2>
+    <div id="rooms"></div>
+    <h2>Agents <button type="button" class="mini" id="new-agent" aria-label="New agent">＋</button></h2>
+    <div id="agents"></div>
+    <button type="button" class="b bottom" id="open-settings">⚙ Settings</button>
   </aside>
   <main>
-    <header><div><h1 id="title">No agent yet</h1><p id="subtitle" class="muted">Add an agent to start a room.</p></div>
-      <div class="row"><button type="button" class="b" id="clear" hidden>Clear chat</button><button type="button" class="b danger" id="remove" hidden>Delete agent</button></div></header>
+    <header>
+      <span id="room-icon"></span>
+      <div class="grow"><h1 id="title"></h1><p id="subtitle" class="muted"></p></div>
+      <div class="row"><select id="provider" aria-label="AI" hidden></select><select id="model" aria-label="Model" hidden></select>
+        <button type="button" class="b" id="clear" hidden>Clear chat</button><button type="button" class="b danger" id="delete-room" hidden>Delete room</button></div>
+    </header>
     <div id="messages" aria-live="polite"></div>
     <form id="composer">
-      <textarea name="text" rows="2" placeholder="Type a message (Enter to send, Shift+Enter for a new line)" disabled></textarea>
+      <textarea name="text" rows="2" placeholder="Type a message" disabled></textarea>
       <button class="b primary" disabled>Send</button>
     </form>
   </main>
 </div>
+
+<dialog id="agent-dialog">
+  <form method="dialog">
+    <h3 id="agent-heading">New agent</h3>
+    <label>Name<input name="name" required maxlength="40" placeholder="Planner"></label>
+    <div class="pick" id="icon-pick" role="radiogroup" aria-label="Icon"></div>
+    <div class="pick" id="color-pick" role="radiogroup" aria-label="Colour"></div>
+    <label>AI<select name="provider"></select></label>
+    <label>Model<select name="model"></select></label>
+    <label id="custom" hidden>Model name<input name="custom" maxlength="60" placeholder="type the model name"></label>
+    <label>Instructions<textarea name="prompt" maxlength="2000" placeholder="What should this agent do?"></textarea></label>
+    <label>Token limit (for the % bar)<input name="limit" type="number" min="1000" step="1000" required></label>
+    <div class="row"><button class="b primary" value="save">Save</button><button class="b" value="cancel" formnovalidate>Cancel</button><button type="button" class="b" id="reset-used">Reset token count</button></div>
+  </form>
+</dialog>
+
+<dialog id="room-dialog">
+  <form method="dialog">
+    <h3>New room</h3>
+    <label>Room name<input name="name" maxlength="40" placeholder="Project team"></label>
+    <fieldset><legend>Who is in it (one agent = private chat)</legend><div id="members"></div><button type="button" class="b" id="room-agent">＋ New agent</button></fieldset>
+    <div class="row"><button class="b primary" value="save">Create</button><button class="b" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h3>Settings</h3>
+    <label>Theme<select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    <label>Send with<select name="send"><option value="enter">Enter (Shift+Enter for a new line)</option><option value="ctrl">Ctrl+Enter</option></select></label>
+    <label>AI server address<input name="url" type="url" placeholder="http://localhost:8787/chat"></label>
+    <p class="muted">Your own server that holds your key. Leave empty if not connected. See connect.js.</p>
+    <div class="row"><button class="b primary" value="save">Save</button><button class="b" value="cancel" formnovalidate>Cancel</button><button type="button" class="b danger" id="wipe">Delete all data</button></div>
+  </form>
+</dialog>
+
+<script src="models.js"></script>
+<script src="icons.js"></script>
 <script src="connect.js"></script>
 <script src="app.js"></script>
 </body>
