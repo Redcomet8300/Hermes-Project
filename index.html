@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Command UI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><span class="logo">✦</span><div><b>AI Command UI</b><small>Agents and chat</small></div></div>
+    <div id="agents" role="list"></div>
+    <form id="add" class="panel">
+      <h2>Add agent</h2>
+      <label>Name<input name="name" required maxlength="40" placeholder="Planner"></label>
+      <label>Model<input name="model" maxlength="60" placeholder="your model id"></label>
+      <label>Instructions<textarea name="prompt" maxlength="2000" placeholder="What should this agent do?"></textarea></label>
+      <button class="b primary">Add agent</button>
+    </form>
+  </aside>
+  <main>
+    <header><div><h1 id="title">No agent yet</h1><p id="subtitle" class="muted">Add an agent to start a room.</p></div>
+      <div class="row"><button type="button" class="b" id="clear" hidden>Clear chat</button><button type="button" class="b danger" id="remove" hidden>Delete agent</button></div></header>
+    <div id="messages" aria-live="polite"></div>
+    <form id="composer">
+      <textarea name="text" rows="2" placeholder="Type a message (Enter to send, Shift+Enter for a new line)" disabled></textarea>
+      <button class="b primary" disabled>Send</button>
+    </form>
+  </main>
+</div>
+<script src="connect.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
